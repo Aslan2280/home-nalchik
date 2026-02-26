@@ -1,0 +1,370 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.header {
+    background-color: #5f5f5f;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.head_text1 {
+    color: aliceblue;
+    margin: 0;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+}
+
+.JK {
+    color: black;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin: 20px 0 10px;
+}
+
+.Ul {
+    margin-top: -10px;
+    color: #222222;
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+/* Слайдер */
+.slider {
+    position: relative;
+    max-width: 800px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.slides {
+    position: relative;
+    height: min(450px, 50vw);
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.slide:target {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+#slide1 {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Навигация на слайдах */
+.slide-nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    z-index: 20;
+}
+
+.slide-nav a {
+    width: clamp(40px, 8vw, 50px);
+    height: clamp(40px, 8vw, 50px);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 4vw, 24px);
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.slide-nav a:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Нижняя навигация */
+.navigation {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: clamp(5px, 2vw, 10px);
+    z-index: 30;
+}
+
+.nav-btn {
+    width: clamp(8px, 3vw, 12px);
+    height: clamp(8px, 3vw, 12px);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.3s;
+    text-decoration: none;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Активная точка */
+#slide1:target ~ .navigation a[href="#slide1"],
+#slide2:target ~ .navigation a[href="#slide2"],
+#slide3:target ~ .navigation a[href="#slide3"],
+#slide4:target ~ .navigation a[href="#slide4"] {
+    background-color: white;
+}
+
+.navigation a[href="#slide1"] {
+    background-color: white;
+}
+
+#slide2:target ~ .navigation a[href="#slide1"],
+#slide3:target ~ .navigation a[href="#slide1"],
+#slide4:target ~ .navigation a[href="#slide1"] {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Информационный блок - адаптивный */
+.info {
+    border: 2px solid #b4b4b4;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 100%;
+    margin: 20px 0;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.info_p {
+    font-size: clamp(1.1rem, 4vw, 1.3rem);
+    margin: 0 0 15px;
+    color: #333;
+}
+
+.info_p2 {
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.info_a1 {
+    color: rgb(20, 142, 212);
+    text-decoration: none;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    display: inline-block;
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.info_a1:hover {
+    color: rgb(0, 102, 172);
+    text-decoration: underline;
+}
+
+.info_a {
+    display: inline-block;
+    background-color: #fdb61e;
+    color: black;
+    text-decoration: none;
+    padding: clamp(10px, 3vw, 12px) clamp(20px, 5vw, 30px);
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    width: fit-content;
+}
+
+.info_a:hover {
+    background-color: #e5a000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Заголовок фото */
+.foto {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    margin: 30px 0 20px;
+    color: #333;
+    text-align: center;
+}
+
+/* Галерея */
+.bodydiv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: clamp(10px, 3vw, 20px);
+    padding: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bodydiv img {
+    width: 100%;
+    height: clamp(200px, 30vw, 280px);
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bodydiv img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Masonry стиль (опционально) */
+.bodydiv.masonry {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.bodydiv.masonry img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    break-inside: avoid;
+}
+
+/* Десктопная версия (большие экраны) */
+@media (min-width: 1024px) {
+    body {
+        padding: 30px 50px;
+    }
+    
+    .slider {
+        margin: 30px 0;
+    }
+    
+    .info {
+        max-width: 500px;
+        margin: 30px 0;
+    }
+}
+
+/* Планшеты */
+@media (min-width: 768px) and (max-width: 1023px) {
+    body {
+        padding: 25px 30px;
+    }
+    
+    .slider {
+        max-width: 700px;
+    }
+    
+    .info {
+        max-width: 100%;
+    }
+    
+    .bodydiv {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Телефоны */
+@media (max-width: 767px) {
+    body {
+        padding: 15px;
+    }
+    
+    .slider {
+        max-width: 100%;
+        margin: 15px 0;
+    }
+    
+    .slides {
+        height: 300px;
+    }
+    
+    .slide-nav a {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+    
+    .navigation {
+        bottom: 10px;
+    }
+    
+    .info {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .bodydiv {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .bodydiv img {
+        height: 220px;
+    }
+    
+    .bodydiv.masonry {
+        column-count: 1;
+    }
+}
+
+/* Маленькие телефоны */
+@media (max-width: 480px) {
+    .slides {
+        height: 250px;
+    }
+    
+    .slide-nav a {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    .nav-btn {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .info_a {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .bodydiv img {
+        height: 200px;
+    }
+}
+
+/* Горизонтальная ориентация на телефонах */
+@media (max-width: 900px) and (orientation: landscape) {
+    .slides {
+        height: 60vh;
+    }
+    
+    .bodydiv {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
